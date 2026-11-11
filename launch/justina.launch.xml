@@ -20,8 +20,10 @@
 
   <arg name="use_nav" default="true"/>
   <arg name="mapless" default="false"/>  <!-- true = SLAM mode, false = AMCL with pre-built map -->
+  <arg name="blank_map" default="false"/>  <!-- true = AMCL with blank maps -->
   <arg name="plan_name" default="default_plan"/> <!-- Este argumento se propagará a Planning y CLIPS -->
   <arg name="ask_data_confirmation_enabled" default="true"/>
+  <arg name="approach_person_distance_m" default="0.80"/> <!-- Distancia objetivo (m) al acercarse a personas (usar decimal, ej. 0.80) -->
 
   <!-- ===================== -->
   <!--      Supervisor       -->
@@ -36,6 +38,7 @@
   <!-- ===================== -->
   <include file="$(find-pkg-share executor_tools)/launch/executor.launch.xml">
     <arg name="namespace" value="$(var namespace_executor)"/>
+    <arg name="approach_person_distance_m" value="$(var approach_person_distance_m)"/>
   </include>
 
   <!-- ===================== -->
@@ -51,11 +54,23 @@
   <!--      Navigation       -->
   <!-- ===================== -->
   <group if="$(var use_nav)">
-    <include file="$(find-pkg-share navigation_start)/launch/navigation_justina_amcl.launch.xml"
-             unless="$(var mapless)">
-      <arg name="namespace_nav" value="$(var namespace_navigation)"/>
-      <arg name="use_sim_time"  value="$(var use_sim_time)"/>
-    </include>
+    <group unless="$(var mapless)">
+      <include file="$(find-pkg-share navigation_start)/launch/navigation_justina_amcl.launch.xml"
+               unless="$(var blank_map)">
+        <arg name="namespace_nav" value="$(var namespace_navigation)"/>
+        <arg name="use_sim_time"  value="$(var use_sim_time)"/>
+      </include>
+
+      <include file="$(find-pkg-share navigation_start)/launch/navigation_justina_amcl.launch.xml"
+               if="$(var blank_map)">
+        <arg name="namespace_nav" value="$(var namespace_navigation)"/>
+        <arg name="use_sim_time"  value="$(var use_sim_time)"/>
+        <arg name="static_map_file"
+             value="$(find-pkg-share navigation_start)/maps/maps/blank/map.yaml"/>
+        <arg name="prohibition_map_file"
+             value="$(find-pkg-share navigation_start)/maps/prohibition_maps/blank/map.yaml"/>
+      </include>
+    </group>
 
     <include file="$(find-pkg-share navigation_start)/launch/navigation_justina_slam.launch.xml"
              if="$(var mapless)">

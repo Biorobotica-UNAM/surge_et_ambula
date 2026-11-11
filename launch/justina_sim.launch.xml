@@ -47,6 +47,7 @@
   <arg name="namespace_knowledge"    default="knowledge"/>
   <arg name="namespace_hardware"     default="hardware"/>
   <arg name="ask_data_confirmation_enabled" default="true"/>
+  <arg name="approach_person_distance_m" default="0.80"/> <!-- Distancia objetivo (m) al acercarse a personas (usar decimal, ej. 0.80) -->
 
   <arg name="use_nav" default="true"/>
   <arg name="nav_use_lidar" default="true"/>
@@ -194,6 +195,7 @@
   <!-- Executor -->
   <include file="$(find-pkg-share executor_tools)/launch/executor.launch.xml">
     <arg name="namespace" value="$(var namespace_executor)"/>
+    <arg name="approach_person_distance_m" value="$(var approach_person_distance_m)"/>
   </include>
 
   <!-- Planning -->
