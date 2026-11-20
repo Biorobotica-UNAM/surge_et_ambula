@@ -3,10 +3,9 @@ Panels:
     Help Height: 78
     Name: Displays
     Property Tree Widget:
-      Expanded:
-        - /PointCloud21
+      Expanded: ~
       Splitter Ratio: 0.5
-    Tree Height: 531
+    Tree Height: 475
   - Class: rviz_common/Selection
     Name: Selection
   - Class: rviz_common/Tool Properties
@@ -62,184 +61,219 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
+        arm_flex_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        arm_lift_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        arm_roll_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        base_b_bumper_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        base_f_bumper_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        base_footprint:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        base_imu_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        base_l_drive_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        base_l_passive_wheel_x_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        base_l_passive_wheel_y_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        base_l_passive_wheel_z_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         base_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        body_link:
+        base_r_drive_wheel_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        camera_color_frame:
+        base_r_passive_wheel_x_frame:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        camera_color_optical_frame:
+        base_r_passive_wheel_y_frame:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        camera_depth_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        camera_depth_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        camera_link:
+        base_r_passive_wheel_z_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        head_frame_link:
+        base_range_sensor_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        head_link:
+        base_roll_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_camera_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_camera_gazebo_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_l_distal_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        l_arm_link:
+        hand_l_finger_tip_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_l_finger_vacuum_frame:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        l_arm_twist_link:
+        hand_l_mimic_distal_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_l_proximal_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_l_spring_proximal_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        l_forearm_link:
+        hand_motor_dummy_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_palm_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        l_hand_link:
+        hand_r_distal_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        l_wrist_link:
+        hand_r_finger_tip_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_r_mimic_distal_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_r_proximal_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        hand_r_spring_proximal_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        laser_link:
+        head_center_camera_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        head_center_camera_gazebo_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        head_l_stereo_camera_gazebo_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        head_l_stereo_camera_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        left_grab_object_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        left_gripper_L_link:
+        head_pan_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        left_gripper_R_link:
+        head_r_stereo_camera_gazebo_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        head_r_stereo_camera_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        left_pinch_object_link:
+        head_rgbd_sensor_gazebo_frame:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        left_shoulder_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        lf_frame_link:
+        head_rgbd_sensor_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        neck_link:
+        head_tilt_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        r_arm_link:
+        torso_lift_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        r_arm_twist_link:
+        wrist_flex_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        r_forearm_link:
+        wrist_ft_sensor_frame:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: true
-        r_hand_link:
+        wrist_ft_sensor_mount_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: true
-        r_wrist_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        rf_frame_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        right_grab_object_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        right_gripper_L_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        right_gripper_R_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        right_pinch_object_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        right_shoulder_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        spine_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        torso_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wheel0_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wheel1_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        wheel2_link:
+        wrist_roll_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -254,146 +288,118 @@ Visualization Manager:
       Visual Enabled: true
     - Class: rviz_default_plugins/TF
       Enabled: true
-      Filter (blacklist): ""
-      Filter (whitelist): ""
       Frame Timeout: 15
       Frames:
         All Enabled: false
+        arm_flex_link:
+          Value: true
+        arm_lift_link:
+          Value: true
+        arm_roll_link:
+          Value: true
+        base_b_bumper_link:
+          Value: true
+        base_f_bumper_link:
+          Value: true
+        base_footprint:
+          Value: true
+        base_footprint_wheel:
+          Value: true
+        base_imu_frame:
+          Value: true
+        base_l_drive_wheel_link:
+          Value: true
+        base_l_passive_wheel_x_frame:
+          Value: true
+        base_l_passive_wheel_y_frame:
+          Value: true
+        base_l_passive_wheel_z_link:
+          Value: true
         base_link:
           Value: true
-        basket:
+        base_r_drive_wheel_link:
           Value: true
-        bedroom:
+        base_r_passive_wheel_x_frame:
           Value: true
-        bedroon:
+        base_r_passive_wheel_y_frame:
           Value: true
-        body_link:
+        base_r_passive_wheel_z_link:
           Value: true
-        breakfast_bar:
+        base_range_sensor_link:
           Value: true
-        cabinet:
+        base_roll_link:
           Value: true
-        camera_color_frame:
+        hand_camera_frame:
           Value: true
-        camera_color_optical_frame:
+        hand_camera_gazebo_frame:
           Value: true
-        camera_depth_frame:
+        hand_l_distal_link:
           Value: true
-        camera_depth_optical_frame:
+        hand_l_finger_tip_frame:
           Value: true
-        camera_link:
+        hand_l_finger_vacuum_frame:
           Value: true
-        coffe_table:
+        hand_l_mimic_distal_link:
           Value: true
-        coffee_table:
+        hand_l_proximal_link:
           Value: true
-        cooking_table:
+        hand_l_spring_proximal_link:
           Value: true
-        counter:
+        hand_motor_dummy_link:
           Value: true
-        dinner_table:
+        hand_palm_link:
           Value: true
-        dishwasher:
+        hand_r_distal_link:
           Value: true
-        entrance:
+        hand_r_finger_tip_frame:
           Value: true
-        exit:
+        hand_r_mimic_distal_link:
           Value: true
-        head_frame_link:
+        hand_r_proximal_link:
           Value: true
-        head_link:
+        hand_r_spring_proximal_link:
           Value: true
-        inspection_point:
+        head_center_camera_frame:
           Value: true
-        instruction_point:
+        head_center_camera_gazebo_frame:
           Value: true
-        kitchen_bar:
+        head_l_stereo_camera_frame:
           Value: true
-        kitchen_table:
+        head_l_stereo_camera_gazebo_frame:
           Value: true
-        kitchen_trash_bin:
+        head_l_stereo_camera_link:
           Value: true
-        l_arm_link:
+        head_pan_link:
           Value: true
-        l_arm_twist_link:
+        head_r_stereo_camera_frame:
           Value: true
-        l_forearm_link:
+        head_r_stereo_camera_gazebo_frame:
           Value: true
-        l_hand_link:
+        head_r_stereo_camera_link:
           Value: true
-        l_wrist_link:
+        head_rgbd_sensor_depth_frame:
           Value: true
-        laser_link:
+        head_rgbd_sensor_gazebo_frame:
           Value: true
-        laundry_table:
+        head_rgbd_sensor_link:
           Value: true
-        laundry_trash_bin:
+        head_rgbd_sensor_rgb_frame:
           Value: true
-        left_grab_object_link:
-          Value: true
-        left_gripper_L_link:
-          Value: true
-        left_gripper_R_link:
-          Value: true
-        left_pinch_object_link:
-          Value: true
-        left_shoulder_link:
-          Value: true
-        lf_frame_link:
-          Value: true
-        living_room:
+        head_tilt_link:
           Value: true
         map:
           Value: true
-        neck_link:
-          Value: true
         odom:
           Value: true
-        r_arm_link:
+        torso_lift_link:
           Value: true
-        r_arm_twist_link:
+        wrist_flex_link:
           Value: true
-        r_forearm_link:
+        wrist_ft_sensor_frame:
           Value: true
-        r_hand_link:
+        wrist_ft_sensor_mount_link:
           Value: true
-        r_wrist_link:
-          Value: true
-        refrigerator:
-          Value: true
-        rf_frame_link:
-          Value: true
-        right_grab_object_link:
-          Value: true
-        right_gripper_L_link:
-          Value: true
-        right_gripper_R_link:
-          Value: true
-        right_pinch_object_link:
-          Value: true
-        right_shoulder_link:
-          Value: true
-        shelf:
-          Value: true
-        sink:
-          Value: true
-        spine_link:
-          Value: true
-        torso_link:
-          Value: true
-        trash_bin:
-          Value: true
-        tv_stand:
-          Value: true
-        waiting_point:
-          Value: true
-        washing_machine:
-          Value: true
-        wheel0_link:
-          Value: true
-        wheel1_link:
-          Value: true
-        wheel2_link:
+        wrist_roll_link:
           Value: true
       Marker Scale: 1
       Name: TF
@@ -402,113 +408,82 @@ Visualization Manager:
       Show Names: false
       Tree:
         map:
-          basket:
-            {}
-          bedroom:
-            {}
-          bedroon:
-            {}
-          breakfast_bar:
-            {}
-          cabinet:
-            {}
-          coffe_table:
-            {}
-          coffee_table:
-            {}
-          cooking_table:
-            {}
-          counter:
-            {}
-          dinner_table:
-            {}
-          dishwasher:
-            {}
-          entrance:
-            {}
-          exit:
-            {}
-          inspection_point:
-            {}
-          instruction_point:
-            {}
-          kitchen_bar:
-            {}
-          kitchen_table:
-            {}
-          kitchen_trash_bin:
-            {}
-          laundry_table:
-            {}
-          laundry_trash_bin:
-            {}
-          living_room:
-            {}
           odom:
-            base_link:
-              body_link:
-                torso_link:
-                  spine_link:
-                    left_shoulder_link:
-                      lf_frame_link:
-                        l_arm_link:
-                          l_arm_twist_link:
-                            l_forearm_link:
-                              l_wrist_link:
-                                l_hand_link:
-                                  left_grab_object_link:
-                                    left_pinch_object_link:
-                                      {}
-                                  left_gripper_L_link:
+            base_footprint:
+              base_link:
+                arm_lift_link:
+                  arm_flex_link:
+                    arm_roll_link:
+                      wrist_flex_link:
+                        wrist_ft_sensor_mount_link:
+                          wrist_ft_sensor_frame:
+                            wrist_roll_link:
+                              hand_palm_link:
+                                hand_camera_frame:
+                                  hand_camera_gazebo_frame:
                                     {}
-                                  left_gripper_R_link:
-                                    {}
-                    neck_link:
-                      head_link:
-                        head_frame_link:
-                          camera_link:
-                            camera_color_frame:
-                              camera_color_optical_frame:
-                                {}
-                            camera_depth_frame:
-                              camera_depth_optical_frame:
-                                {}
-                    right_shoulder_link:
-                      rf_frame_link:
-                        r_arm_link:
-                          r_arm_twist_link:
-                            r_forearm_link:
-                              r_wrist_link:
-                                r_hand_link:
-                                  right_grab_object_link:
-                                    right_pinch_object_link:
-                                      {}
-                                  right_gripper_L_link:
-                                    {}
-                                  right_gripper_R_link:
-                                    {}
-              laser_link:
-                {}
-              wheel0_link:
-                {}
-              wheel1_link:
-                {}
-              wheel2_link:
-                {}
-          refrigerator:
-            {}
-          shelf:
-            {}
-          sink:
-            {}
-          trash_bin:
-            {}
-          tv_stand:
-            {}
-          waiting_point:
-            {}
-          washing_machine:
-            {}
+                                hand_l_proximal_link:
+                                  hand_l_spring_proximal_link:
+                                    hand_l_mimic_distal_link:
+                                      hand_l_distal_link:
+                                        hand_l_finger_tip_frame:
+                                          {}
+                                        hand_l_finger_vacuum_frame:
+                                          {}
+                                hand_motor_dummy_link:
+                                  {}
+                                hand_r_proximal_link:
+                                  hand_r_spring_proximal_link:
+                                    hand_r_mimic_distal_link:
+                                      hand_r_distal_link:
+                                        hand_r_finger_tip_frame:
+                                          {}
+                base_b_bumper_link:
+                  {}
+                base_f_bumper_link:
+                  {}
+                base_imu_frame:
+                  {}
+                base_range_sensor_link:
+                  {}
+                base_roll_link:
+                  base_l_drive_wheel_link:
+                    {}
+                  base_l_passive_wheel_x_frame:
+                    base_l_passive_wheel_y_frame:
+                      base_l_passive_wheel_z_link:
+                        {}
+                  base_r_drive_wheel_link:
+                    {}
+                  base_r_passive_wheel_x_frame:
+                    base_r_passive_wheel_y_frame:
+                      base_r_passive_wheel_z_link:
+                        {}
+                torso_lift_link:
+                  head_pan_link:
+                    head_tilt_link:
+                      head_center_camera_frame:
+                        head_center_camera_gazebo_frame:
+                          {}
+                      head_l_stereo_camera_link:
+                        head_l_stereo_camera_frame:
+                          {}
+                        head_l_stereo_camera_gazebo_frame:
+                          {}
+                      head_r_stereo_camera_link:
+                        head_r_stereo_camera_frame:
+                          {}
+                        head_r_stereo_camera_gazebo_frame:
+                          {}
+                      head_rgbd_sensor_link:
+                        head_rgbd_sensor_depth_frame:
+                          {}
+                        head_rgbd_sensor_gazebo_frame:
+                          {}
+                        head_rgbd_sensor_rgb_frame:
+                          {}
+            base_footprint_wheel:
+              {}
       Update Interval: 0
       Value: true
     - Alpha: 1
@@ -546,8 +521,6 @@ Visualization Manager:
       Use rainbow: true
       Value: true
     - Alpha: 0.699999988079071
-      Binary representation: false
-      Binary threshold: 100
       Class: rviz_default_plugins/Map
       Color Scheme: map
       Draw Behind: false
@@ -569,8 +542,6 @@ Visualization Manager:
       Use Timestamp: false
       Value: true
     - Alpha: 0.699999988079071
-      Binary representation: false
-      Binary threshold: 100
       Class: rviz_default_plugins/Map
       Color Scheme: map
       Draw Behind: false
@@ -617,15 +588,15 @@ Visualization Manager:
         Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: /navigation/simple_move/goal_path
+        Value: /navigation/path
       Value: true
     - Alpha: 1
       Autocompute Intensity Bounds: true
       Autocompute Value Bounds:
-        Max Value: 0.669487476348877
-        Min Value: -5.533252239227295
+        Max Value: 0.04190826416015625
+        Min Value: 0.0020919442176818848
         Value: true
-      Axis: X
+      Axis: Z
       Channel Name: intensity
       Class: rviz_default_plugins/PointCloud2
       Color: 255; 255; 255
@@ -646,6 +617,7 @@ Visualization Manager:
       Topic:
         Depth: 5
         Durability Policy: Volatile
+        Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Best Effort
         Value: /hardware/camera/points
@@ -724,35 +696,35 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 16.009702682495117
+      Distance: 10.910163879394531
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 5.623668670654297
-        Y: 3.750305652618408
-        Z: -0.00374603271484375
+        X: -0.07924489676952362
+        Y: 0.9736190438270569
+        Z: -0.5884162187576294
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.6420364379882812
+      Pitch: 0.6847968101501465
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz_default_plugins)
-      Yaw: 3.8141167163848877
+      Yaw: 3.6341121196746826
     Saved: ~
 Window Geometry:
   Displays:
     collapsed: false
-  Height: 1131
+  Height: 1043
   Hide Left Dock: false
-  Hide Right Dock: false
+  Hide Right Dock: true
   Image:
     collapsed: false
-  QMainWindow State: 000000ff00000000fd000000040000000000000156000003c9fc020000000afb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005d00fffffffb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003f000002a1000000cc00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007300000001ee0000005c0000005d00fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb0000000a0049006d00610067006501000002e6000001220000001700fffffffb0000000c00430061006d00650072006100000002a3000000f40000000000000000000000010000010f000003c9fc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073010000003f000003c9000000a900fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e100000197000000030000073e0000003efc0100000002fb0000000800540069006d006501000000000000073e0000026f00fffffffb0000000800540069006d00650100000000000004500000000000000000000004cd000003c900000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd00000004000000000000015600000375fc020000000afb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d00000266000000c900fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007300000001ee0000005c0000005c00fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb0000000a0049006d00610067006501000002a9000001090000002800fffffffb0000000c00430061006d00650072006100000002a3000000f40000000000000000000000010000010f00000375fc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000003d00000375000000a400fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000007800000003efc0100000002fb0000000800540069006d0065010000000000000780000002fb00fffffffb0000000800540069006d00650100000000000004500000000000000000000006240000037500000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Selection:
     collapsed: false
   Time:
@@ -760,7 +732,7 @@ Window Geometry:
   Tool Properties:
     collapsed: false
   Views:
-    collapsed: false
-  Width: 1854
-  X: 66
-  Y: 32
+    collapsed: true
+  Width: 1920
+  X: 0
+  Y: 0

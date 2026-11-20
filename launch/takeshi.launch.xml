@@ -34,9 +34,9 @@
       <arg name="plan" value="$(var plan)"/>
     </include>
   </group-->
-  <include file="$(find-pkg-share supervisor_manager)/launch/supervisor.launch.xml">
+  <!--include file="$(find-pkg-share supervisor_manager)/launch/supervisor.launch.xml">
     <arg name="namespace" value="$(var namespace_supervisor)"/>
-  </include>
+  </include-->
 
   <!-- ===================== -->
   <!--       Executor        -->
@@ -44,18 +44,18 @@
   <!--group>
     <include file="$(find-pkg-share executor_remake)/launch/executor.launch.xml"/>
   </group-->
-  <include file="$(find-pkg-share executor_tools)/launch/executor.launch.xml">
+  <!--include file="$(find-pkg-share executor_tools)/launch/executor.launch.xml">
     <arg name="namespace" value="$(var namespace_executor)"/>
-  </include>
+  </include-->
 
   <!-- ===================== -->
   <!--       Planning        -->
   <!-- ===================== -->
-   <include file="$(find-pkg-share planning_tools)/launch/planning.launch.xml">
+   <!--include file="$(find-pkg-share planning_tools)/launch/planning.launch.xml">
     <arg name="namespace" value="$(var namespace_planning)"/>
     <arg name="use_sim_time" value="$(var use_sim_time)"/>
     <arg name="plan_name" value="$(var plan_name)"/>
-  </include>
+  </include-->
 
   <!-- ===================== -->
   <!--      Navigation       -->
@@ -103,18 +103,18 @@
   <!-- ===================== -->
   <!--       Vision          -->
   <!-- ===================== -->
-  <include file="$(find-pkg-share vision_tools)/launch/vision.launch.xml">
+  <!--include file="$(find-pkg-share vision_tools)/launch/vision.launch.xml">
     <arg name="namespace" value="$(var namespace_vision)"/>
-  </include>
+  </include-->
 
 
 
   <!-- ===================== -->
   <!--      Knowledge        -->
   <!-- ===================== -->
-  <include file="$(find-pkg-share knowledge_tools)/launch/knowledge.launch.xml">
+  <!--include file="$(find-pkg-share knowledge_tools)/launch/knowledge.launch.xml">
     <arg name="namespace" value="$(var namespace_knowledge)"/>
-  </include>
+  </include-->
   
 
 

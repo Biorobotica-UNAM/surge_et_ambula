@@ -18,6 +18,12 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
+install(
+  DIRECTORY config
+  DESTINATION share/${PROJECT_NAME}
+)
+
+
 # === Instalar archivos de RViz ===
 # Equivalente a:
 # (os.path.join('share', package_name, 'rviz'), glob('rviz/*.rviz'))
