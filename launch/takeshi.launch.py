@@ -10,7 +10,8 @@ from pathlib import Path
 
 from launch import LaunchDescription
 from ament_index_python.packages import get_package_share_directory
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, OpaqueFunction
+from launch.actions import (DeclareLaunchArgument, OpaqueFunction, RegisterEventHandler)
+from launch.event_handlers import OnProcessStart, OnShutdown
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
@@ -54,21 +55,33 @@ BOOLEAN_ARGS = {'use_sim_time', 'use_nav', 'mapless', 'use_takeshi'}
 # XML launch file for each pane
 # ========================================
 
-# EDIT THIS TABLE to match your actual packages and XML filenames.
-# Format: pane: (package, path relative to package share, argument aliases)
-# Aliases are child XML argument -> global argument, for example:
-# {'namespace': 'namespace_executor'} if the XML declares <arg name="namespace"/>.
-# Global arguments with identical names are forwarded automatically.
+# Map only the arguments explicitly passed by the top-level XML.
+# Format: pane -> (package, relative launch path, child arg -> global arg).
 PANEL_LAUNCHES = {
-    #'Executor'      : ('surge_et_ambula', 'launch/executor.launch.xml', {}),
-    #'Supervisor'    : ('surge_et_ambula', 'launch/supervisor.launch.xml', {}),
-    #'Planner'       : ('surge_et_ambula', 'launch/planning.launch.xml', {}),
-    #'Vision'        : ('surge_et_ambula', 'launch/vision.launch.xml', {}),
-    'Navigation'    : ('surge_et_ambula', 'launch/navigation.launch.xml', {}),
-    #'Manipulation'  : ('surge_et_ambula', 'launch/manipulation.launch.xml', {}),
-    'HRI'           : ('surge_et_ambula', 'launch/hri.launch.xml', {}),
-    'Hardware'      : ('surge_et_ambula', 'launch/hardware.launch.xml', {}),
+    'Hardware': (
+        'hardware_tools', 'launch/hardware.launch.xml',
+        {'namespace': 'namespace_hardware', 'use_takeshi': 'use_takeshi', 'use_sim_time': 'use_sim_time'},
+    ),
+    'HRI': (
+        'hri_tools', 'launch/hri.launch.xml',
+        {'namespace': 'namespace_hri', 'use_takeshi': 'use_takeshi'},
+    ),
 }
+
+
+def active_panel_launches(values):
+    """Mirror the if/unless conditions in the main XML launch file."""
+    launches = {}
+    if values['use_nav'].lower() == 'true':
+        mode = 'slam' if values['mapless'].lower() == 'true' else 'amcl'
+        launches['Navigation'] = (
+            'navigation_start',
+            f'launch/navigation_takeshi_{mode}.launch.xml',
+            {'namespace_nav': 'namespace_navigation',
+             'use_sim_time': 'use_sim_time'},
+        )
+    launches.update(PANEL_LAUNCHES)
+    return launches
 
 
 # ========================================
@@ -219,11 +232,12 @@ def create_layout():
     # Avoid resizing when zoomed or the number of panes changes.
     tmux_cmd('if-shell', '-F', '-t', executor, GUARD, resize_cmd)
 
-    # Automatic resizing, with compatibility fallback.
-    hook_cmd = (
-        f"if-shell -F -t {executor} '{GUARD}' "
-        f"'run-shell -b -d 0.1 -C \"{resize_cmd}\"'"
-    )
+    # Reuse the guarded tmux command directly in the resize/attach hooks.
+    # This avoids depending on run-shell -C, which older tmux versions lack.
+    hook_cmd = ' '.join([
+        'if-shell', '-F', '-t', executor,
+        shlex.quote(GUARD), shlex.quote(resize_cmd),
+    ])
 
     try:
         tmux_cmd(
@@ -257,44 +271,38 @@ def send_command(pane, command):
 
 
 def build_panel_commands(values):
-    """Validate XML files and forward only their top-level declared arguments."""
+    """Validate active child launches and pass the same arguments as the XML."""
     commands = {}
 
-    for name, (package, relative_path, aliases) in PANEL_LAUNCHES.items():
+    for name, (package, relative_path, argument_map) in active_panel_launches(values).items():
         try:
             xml_path = Path(get_package_share_directory(package)) / relative_path
             root = ET.parse(xml_path).getroot()
         except (LookupError, OSError, ET.ParseError) as exc:
             raise RuntimeError(
                 f'{name}: cannot load {package}/{relative_path}: {exc}. '
-                'Check PANEL_LAUNCHES and install the XML launch files.'
+                'Check that the child launch files are installed.'
             ) from exc
 
         if root.tag != 'launch':
             raise RuntimeError(f'{name}: expected <launch> root in {xml_path}')
 
-        declared = {
-            arg.attrib['name'] for arg in root.findall('arg')
-            if 'name' in arg.attrib
-        }
-
-        # Same-name globals, then explicitly configured child-to-global aliases.
-        argument_map = {key: key for key in values if key in declared}
-        for child_arg, global_arg in aliases.items():
-            if child_arg not in declared or global_arg not in values:
+        # ROS 2 allows launch configurations that are not declared as
+        # top-level <arg> elements (e.g. configurations used in nested includes).
+        # Match the parent XML's explicit forwarding and let ROS 2 validate
+        # the child launch itself. Only check the source global argument here.
+        for child_arg, global_arg in argument_map.items():
+            if global_arg not in values:
                 raise RuntimeError(
-                    f'{name}: invalid argument alias {child_arg}:={global_arg}'
+                    f'{name}: unknown global argument {global_arg!r} '
+                    f'for child argument {child_arg!r}'
                 )
-            argument_map[child_arg] = global_arg
 
-        # Absolute path avoids ambiguity if a package has duplicate filenames.
         argv = ['ros2', 'launch', str(xml_path)]
         argv.extend(
             f'{child_arg}:={values[global_arg]}'
             for child_arg, global_arg in argument_map.items()
         )
-
-        # Quote each argument for the shell running in the tmux pane.
         commands[name] = shlex.join(argv)
 
     return commands
@@ -302,7 +310,10 @@ def build_panel_commands(values):
 
 def launch_panels(panes, commands):
     for name, pane in panes.items():
-        send_command(pane, f'echo {shlex.quote(name)}; {commands[name]}')
+        if name in commands:
+            send_command(pane, f'echo {shlex.quote(name)}; {commands[name]}')
+        else:
+            send_command(pane, f'echo {shlex.quote(name + " is disabled")}')
 
 
 # ========================================
@@ -342,20 +353,24 @@ def get_terminal_path():
 
 
 def attach_session(terminal_path):
-    """Return a managed ROS 2 action; don't block OpaqueFunction."""
-    # ExecuteProcess normally uses redirected streams. Reopen the actual TTY
-    # in a small shell wrapper and replace it with the tmux client.
-    return ExecuteProcess(
-        cmd=[
-            'bash', '-c', 'tty=$1; shift; exec "$@" < "$tty" > "$tty" 2>&1',
-            'tmux-attach', terminal_path,
-            'tmux', '-L', SERVER, '-f', str(CONFIG),
-            'attach-session', '-t', SESSION,
-        ],
-        name='tmux_attach',
-        output='screen',
-    )
-
+    with open(terminal_path, 'r+b', buffering=0) as tty:
+        if os.tcgetpgrp(tty.fileno()) != os.getpgrp():
+            raise RuntimeError(
+                'ROS 2 launch is not in the foreground process group.'
+            )
+        return subprocess.Popen(
+            [
+                'tmux',
+                '-L', SERVER, 
+                '-f', str(CONFIG), 
+                'attach-session',
+                '-t', SESSION,
+            ],
+            stdin=tty,
+            stdout=tty,
+            stderr=tty,
+            start_new_session=False,
+        )
 
 # ========================================
 # ROS 2 launch setup
@@ -400,24 +415,55 @@ def launch_setup(context, *args, **kwargs):
             )
         tmux_cmd('kill-session', '-t', f'={SESSION}')
 
-    panes = create_layout()
-    launch_panels(panes, commands)
-    tmux_cmd('select-pane', '-t', panes['Executor'])
+    try:
+        panes = create_layout()
+        launch_panels(panes, commands)
+        tmux_cmd('select-pane', '-t', panes['Executor'])
+    except Exception:
+        # Do not leave a half-created session after a setup failure.
+        if session_exists():
+            try:
+                tmux_cmd('kill-session', '-t', f'={SESSION}')
+            except TmuxError as exc:
+                print(f'Could not clean up tmux session: {exc}', file=sys.stderr)
+        raise
 
-    actions = [
-        Node(
+    actions = []
+
+    rviz_node = Node(
             package='rviz2',
             executable='rviz2',
             name='rviz2',
-            output='screen',
+            output='own_log',
             arguments=['-d', str(rviz_config)],
-            parameters=[{'use_sim_time': values['use_sim_time'].lower() == 'true'}],
             remappings=[('/hardware/robot_description', '/robot_description')],
-        ),
-    ]
+        )
 
     if attach:
-        actions.append(attach_session(terminal_path))
+        tmux_client = None
+
+        def on_rviz_start(event, context):
+            nonlocal tmux_client
+            tmux_client = attach_session(terminal_path)
+
+        def on_launch_shutdown(event, context):
+            if tmux_client is not None:
+                if tmux_client.poll() is None:
+                    tmux_client.terminate()
+        actions.extend([
+            RegisterEventHandler(
+                OnProcessStart(
+                    target_action=rviz_node,
+                    on_start=on_rviz_start
+                )
+            ),
+            RegisterEventHandler(
+                OnShutdown(
+                    on_shutdown=on_launch_shutdown,
+                )
+            ),
+        ])
+    actions.append(rviz_node)
 
     return actions
 
