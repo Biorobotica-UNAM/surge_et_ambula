@@ -22,8 +22,11 @@
   <arg name="mapless" default="false"/>  <!-- true = SLAM mode, false = AMCL with pre-built map -->
   <arg name="blank_map" default="false"/>  <!-- true = AMCL with blank maps -->
   <arg name="plan_name" default="default_plan"/> <!-- Este argumento se propagará a Planning y CLIPS -->
+  <arg name="qwen_url" default="http://192.168.0.148:8008"/>
+  <arg name="qwen_timeout_sec" default="45.0"/>
   <arg name="ask_data_confirmation_enabled" default="true"/>
   <arg name="approach_person_distance_m" default="0.80"/> <!-- Distancia objetivo (m) al acercarse a personas (usar decimal, ej. 0.80) -->
+  <arg name="use_bt" default="true"/>
 
   <!-- ===================== -->
   <!--      Supervisor       -->
@@ -48,6 +51,8 @@
     <arg name="namespace" value="$(var namespace_planning)"/>
     <arg name="use_sim_time" value="$(var use_sim_time)"/>
     <arg name="plan_name" value="$(var plan_name)"/>
+    <arg name="qwen_url" value="$(var qwen_url)"/>
+    <arg name="qwen_timeout_sec" value="$(var qwen_timeout_sec)"/>
   </include>
 
   <!-- ===================== -->
@@ -113,6 +118,19 @@
   <include file="$(find-pkg-share knowledge_tools)/launch/knowledge.launch.xml">
     <arg name="namespace" value="$(var namespace_knowledge)"/>
   </include>
+
+  <!-- ===================== -->
+  <!--  Behavior Tree & GPSR -->
+  <!-- ===================== -->
+  <group if="$(var use_bt)">
+    <include file="$(find-pkg-share justina_bt)/launch/bt_runner.launch.xml">
+      <arg name="mission" value=""/>
+    </include>
+
+    <include file="$(find-pkg-share semantic_parser)/launch/gpsr_bt.launch.xml">
+      <arg name="auto_listen_loop" value="false"/>
+    </include>
+  </group>
 
 
   <!-- ===================== -->
